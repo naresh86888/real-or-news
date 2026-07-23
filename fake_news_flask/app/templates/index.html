@@ -1,0 +1,449 @@
+<!-- app/templates/index.html -->
+{% extends "base.html" %}
+{% block title %}Home • Real vs Fake News Detection{% endblock %}
+
+{% block content %}
+<div class="row g-4 align-items-stretch">
+  <!-- HERO -->
+  <div class="col-lg-7">
+    <div class="glass rounded-4 p-4 p-md-5 h-100">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="badge badge-soft"><i class="bi bi-braces me-1"></i> NLP</span>
+        <span class="badge badge-soft"><i class="bi bi-bar-chart-line me-1"></i> TF-IDF</span>
+        <span class="badge badge-soft"><i class="bi bi-cpu me-1"></i> SVM</span>
+        <span class="badge badge-soft"><i class="bi bi-shield-check me-1"></i> Integrity</span>
+      </div>
+
+      <h1 class="fw-bold display-6 mb-2">
+        Real vs Fake News Detection
+      </h1>
+      <p class="text-muted-2 mb-4">
+        A simple and fast NLP-based system that helps identify whether a given news text is
+        <span class="fw-semibold text-white">REAL</span> or <span class="fw-semibold text-white">FAKE</span>
+        using text cleaning, TF-IDF vectorization, and an SVM classifier.
+      </p>
+
+      <div class="alert alert-info border-0 shadow-sm">
+        <div class="d-flex gap-2">
+          <i class="bi bi-lightbulb fs-5"></i>
+          <div>
+            <div class="fw-semibold">Outcome</div>
+            <div class="small">
+              Helps users quickly assess credibility and reduce misinformation spread in day-to-day social sharing.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column flex-sm-row gap-2 mt-3">
+        <a class="btn btn-accent btn-lg px-4" href="{{ url_for('main.predict') }}">
+          <i class="bi bi-lightning-charge me-1"></i> Try Prediction
+        </a>
+        <a class="btn btn-outline-ice btn-lg px-4" href="#how">
+          <i class="bi bi-diagram-3 me-1"></i> How it works
+        </a>
+      </div>
+
+      <div class="mt-4 small text-muted-2">
+        Tip: Provide at least <span class="badge badge-soft">30+ characters</span> for better results.
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: CAROUSEL + QUICK STATS -->
+  <div class="col-lg-5">
+    <div class="soft-card p-3 p-md-4 h-100">
+      <div id="newsCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#newsCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+          <button type="button" data-bs-target="#newsCarousel" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#newsCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner rounded-4 overflow-hidden">
+          <!-- Slide 1 -->
+          <div class="carousel-item active">
+            <div class="p-4" style="min-height: 240px; background: linear-gradient(135deg, rgba(45,212,191,.20), rgba(59,130,246,.18));">
+              <div class="d-flex align-items-start gap-3">
+                <div class="bg-dark bg-opacity-25 rounded-4 p-3">
+                  <i class="bi bi-exclamation-triangle fs-2"></i>
+                </div>
+                <div>
+                  <h5 class="fw-semibold mb-1">Daily Problem</h5>
+                  <p class="mb-0 text-muted-2">
+                    Fake headlines spread quickly on social media and messaging apps.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-caption d-none d-md-block">
+              <span class="badge badge-soft">Misinformation</span>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-item">
+            <div class="p-4" style="min-height: 240px; background: linear-gradient(135deg, rgba(59,130,246,.20), rgba(99,102,241,.16));">
+              <div class="d-flex align-items-start gap-3">
+                <div class="bg-dark bg-opacity-25 rounded-4 p-3">
+                  <i class="bi bi-shield-check fs-2"></i>
+                </div>
+                <div>
+                  <h5 class="fw-semibold mb-1">Project Purpose</h5>
+                  <p class="mb-0 text-muted-2">
+                    Provide fast credibility checks using NLP + ML classification.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-caption d-none d-md-block">
+              <span class="badge badge-soft">Verification</span>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel-item">
+            <div class="p-4" style="min-height: 240px; background: linear-gradient(135deg, rgba(16,42,86,.65), rgba(45,212,191,.10));">
+              <div class="d-flex align-items-start gap-3">
+                <div class="bg-dark bg-opacity-25 rounded-4 p-3">
+                  <i class="bi bi-cpu fs-2"></i>
+                </div>
+                <div>
+                  <h5 class="fw-semibold mb-1">Model Pipeline</h5>
+                  <p class="mb-0 text-muted-2">
+                    Clean → TF-IDF → SVM → Predict (REAL / FAKE)
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-caption d-none d-md-block">
+              <span class="badge badge-soft">NLP Pipeline</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#newsCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#newsCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+
+      <hr class="border-light border-opacity-25 my-4">
+
+      <div class="row g-3">
+        <div class="col-6">
+          <div class="soft-card p-3 h-100">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-speedometer2"></i>
+              <div class="fw-semibold">Fast</div>
+            </div>
+            <div class="small text-muted-2">Prediction in milliseconds</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="soft-card p-3 h-100">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-shield-lock"></i>
+              <div class="fw-semibold">Private</div>
+            </div>
+            <div class="small text-muted-2">Text stays in your app</div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="soft-card p-3">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <div>
+                <div class="fw-semibold">Ready to test?</div>
+                <div class="small text-muted-2">Paste a news paragraph and click Predict.</div>
+              </div>
+              <a href="{{ url_for('main.predict') }}" class="btn btn-accent">
+                <i class="bi bi-arrow-right-circle me-1"></i> Go to Predictor
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PURPOSE / OUTCOMES -->
+<div class="row g-4 mt-1">
+  <div class="col-12">
+    <div class="glass rounded-4 p-4">
+      <h3 class="fw-semibold mb-3">What is the purpose of this project?</h3>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="soft-card p-3 h-100">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <i class="bi bi-bullseye"></i>
+              <div class="fw-semibold">Purpose</div>
+            </div>
+            <div class="small text-muted-2">
+              Identify fake news content quickly using machine learning and NLP, reducing misinformation impact.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="soft-card p-3 h-100">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <i class="bi bi-graph-up-arrow"></i>
+              <div class="fw-semibold">Outcome</div>
+            </div>
+            <div class="small text-muted-2">
+              Users can check credibility before sharing, making online discussions safer and more reliable.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="soft-card p-3 h-100">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <i class="bi bi-people"></i>
+              <div class="fw-semibold">Who benefits?</div>
+            </div>
+            <div class="small text-muted-2">
+              Students, journalists, content moderators, general users, and organizations verifying public information.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <span class="badge badge-soft me-1"><i class="bi bi-check2-circle me-1"></i> Real-time input</span>
+        <span class="badge badge-soft me-1"><i class="bi bi-check2-circle me-1"></i> Clear output</span>
+        <span class="badge badge-soft me-1"><i class="bi bi-check2-circle me-1"></i> Responsive UI</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAILY PROBLEMS (ACCORDION) -->
+<div class="row g-4 mt-1" id="how">
+  <div class="col-lg-6">
+    <div class="glass rounded-4 p-4 h-100">
+      <h3 class="fw-semibold mb-3">What kind of problems do people face daily?</h3>
+
+      <div class="accordion" id="problemsAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#p1">
+              <i class="bi bi-chat-dots me-2"></i> Fake news spreads faster than truth
+            </button>
+          </h2>
+          <div id="p1" class="accordion-collapse collapse show" data-bs-parent="#problemsAccordion">
+            <div class="accordion-body">
+              People forward posts without checking the source. This creates confusion, panic, and misinformation loops.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p2">
+              <i class="bi bi-clock-history me-2"></i> Manual verification takes time
+            </button>
+          </h2>
+          <div id="p2" class="accordion-collapse collapse" data-bs-parent="#problemsAccordion">
+            <div class="accordion-body">
+              Checking multiple sources, dates, and facts is time-consuming. Users need a quick screening tool.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p3">
+              <i class="bi bi-shield-exclamation me-2"></i> Misleading content looks professional
+            </button>
+          </h2>
+          <div id="p3" class="accordion-collapse collapse" data-bs-parent="#problemsAccordion">
+            <div class="accordion-body">
+              Fake content can be written well and appear legitimate. NLP patterns help detect suspicious writing signals.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-warning border-0 mt-3 shadow-sm" id="limits">
+        <div class="d-flex gap-2">
+          <i class="bi bi-exclamation-circle fs-5"></i>
+          <div>
+            <div class="fw-semibold">Note</div>
+            <div class="small">
+              This is a classification support tool, not a perfect fact-checker. Always verify critical information with trusted sources.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TABS: HOW IT WORKS -->
+  <div class="col-lg-6">
+    <div class="glass rounded-4 p-4 h-100">
+      <h3 class="fw-semibold mb-3">How this project works (step-by-step)</h3>
+
+      <ul class="nav nav-pills gap-2 mb-3" id="howTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="btn btn-outline-ice active" id="tab-flow" data-bs-toggle="tab" data-bs-target="#flow" type="button" role="tab">
+            <i class="bi bi-diagram-2 me-1"></i> Flow
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="btn btn-outline-ice" id="tab-model" data-bs-toggle="tab" data-bs-target="#model" type="button" role="tab">
+            <i class="bi bi-cpu me-1"></i> Model
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="btn btn-outline-ice" id="tab-ui" data-bs-toggle="tab" data-bs-target="#ui" type="button" role="tab">
+            <i class="bi bi-window me-1"></i> UI
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="flow" role="tabpanel">
+          <div class="soft-card p-3">
+            <ol class="mb-0 text-muted-2">
+              <li>User enters news text in the predictor page.</li>
+              <li>System cleans text (lowercase, remove URLs, remove symbols).</li>
+              <li>TF-IDF converts text into numeric vectors.</li>
+              <li>SVM predicts label → REAL / FAKE.</li>
+              <li>Result page displays input + output clearly.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="model" role="tabpanel">
+          <div class="soft-card p-3">
+            <div class="fw-semibold mb-2">Why TF-IDF + SVM?</div>
+            <ul class="mb-0 text-muted-2">
+              <li>TF-IDF captures word importance across documents.</li>
+              <li>SVM is strong for text classification with sparse features.</li>
+              <li>Fast inference for real-time use.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="ui" role="tabpanel">
+          <div class="soft-card p-3">
+            <div class="fw-semibold mb-2">Interactive UI components used</div>
+            <div class="text-muted-2 small">
+              Navbar, Carousel, Cards, Accordion, Tabs, Alerts, Badges, Buttons, Collapse, Responsive Grid.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLLAPSE: Detailed explanation -->
+      <div class="mt-3">
+        <button class="btn btn-outline-ice w-100" type="button" data-bs-toggle="collapse" data-bs-target="#deepExplain">
+          <i class="bi bi-chevron-down me-1"></i> Show detailed technical explanation
+        </button>
+        <div class="collapse mt-2" id="deepExplain">
+          <div class="soft-card p-3 text-muted-2 small">
+            <div class="fw-semibold text-white mb-1">Behind the scenes</div>
+            <div>
+              The model was trained on labeled news articles. During prediction, the text is normalized to reduce noise.
+              TF-IDF converts words into weighted features, and the SVM learns a boundary separating REAL vs FAKE patterns.
+              This helps quickly screen suspicious text before you share it.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- IMPLEMENTATION STEPS -->
+<div class="row g-4 mt-1" id="steps">
+  <div class="col-12">
+    <div class="glass rounded-4 p-4">
+      <h3 class="fw-semibold mb-3">How the project is implemented (step-by-step)</h3>
+
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-3">
+          <div class="soft-card p-3 h-100">
+            <div class="fw-semibold"><i class="bi bi-box-seam me-1"></i> Step 1</div>
+            <div class="small text-muted-2">Load TF-IDF vectorizer + SVM model (.pkl) once at startup.</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="soft-card p-3 h-100">
+            <div class="fw-semibold"><i class="bi bi-funnel me-1"></i> Step 2</div>
+            <div class="small text-muted-2">Clean input text: remove URLs, symbols, extra spaces; lowercase.</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="soft-card p-3 h-100">
+            <div class="fw-semibold"><i class="bi bi-hash me-1"></i> Step 3</div>
+            <div class="small text-muted-2">Transform cleaned text into TF-IDF numeric vector.</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="soft-card p-3 h-100">
+            <div class="fw-semibold"><i class="bi bi-check2-circle me-1"></i> Step 4</div>
+            <div class="small text-muted-2">Predict label with SVM and display output in result page.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3 small text-muted-2">
+        <i class="bi bi-info-circle me-1"></i>
+        App pages: <span class="badge badge-soft">index.html</span>,
+        <span class="badge badge-soft">prediction.html</span>,
+        <span class="badge badge-soft">result.html</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASSES / LABELS -->
+<div class="row g-4 mt-1" id="labels">
+  <div class="col-12">
+    <div class="glass rounded-4 p-4">
+      <h3 class="fw-semibold mb-3">Explain about the classes (REAL / FAKE)</h3>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="soft-card p-3 h-100">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="fw-semibold"><i class="bi bi-check-circle me-1"></i> REAL</div>
+              <span class="badge text-bg-success">REAL</span>
+            </div>
+            <div class="small text-muted-2 mt-2">
+              Indicates the text looks similar to real/news-like patterns learned by the model from verified examples.
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="soft-card p-3 h-100">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="fw-semibold"><i class="bi bi-x-circle me-1"></i> FAKE</div>
+              <span class="badge text-bg-danger">FAKE</span>
+            </div>
+            <div class="small text-muted-2 mt-2">
+              Indicates the text matches suspicious or misleading patterns learned by the model from fake-news examples.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <a class="btn btn-accent" href="{{ url_for('main.predict') }}">
+          <i class="bi bi-play-circle me-1"></i> Test with your text
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

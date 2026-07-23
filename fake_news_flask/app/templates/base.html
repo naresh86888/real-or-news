@@ -1,0 +1,258 @@
+<!-- app/templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Real vs Fake News Detection{% endblock %}</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand-900:#0b1b34;
+      --brand-800:#102a56;
+      --brand-700:#163a73;
+      --accent:#2dd4bf;
+      --soft:#f1f5f9;
+      --card:#0f244a;
+    }
+
+    body{
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(1200px 700px at 10% 0%, rgba(45,212,191,.14), transparent 60%),
+                  radial-gradient(900px 600px at 90% 10%, rgba(59,130,246,.14), transparent 55%),
+                  linear-gradient(180deg, #070f1f 0%, #060b16 100%);
+      color: #e5e7eb;
+      min-height: 100vh;
+    }
+
+    .navbar{
+      background: rgba(11,27,52,.75) !important;
+      border-bottom: 1px solid rgba(148,163,184,.18);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-dot{
+      width: 10px; height: 10px; border-radius: 50%;
+      display: inline-block; background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(45,212,191,.12);
+      margin-right: 10px;
+    }
+
+    .nav-link, .navbar-brand{ color: #e5e7eb !important; }
+    .nav-link:hover{ color: #ffffff !important; }
+    .nav-link.active{
+      color: #ffffff !important;
+      position: relative;
+    }
+    .nav-link.active::after{
+      content:"";
+      position:absolute;
+      left: .75rem;
+      right: .75rem;
+      bottom: .35rem;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .page-wrap{ padding-top: 92px; padding-bottom: 32px; }
+
+    .glass{
+      background: rgba(15,36,74,.62);
+      border: 1px solid rgba(148,163,184,.18);
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+    }
+
+    .soft-card{
+      background: rgba(15,36,74,.45);
+      border: 1px solid rgba(148,163,184,.18);
+      border-radius: 18px;
+    }
+
+    .badge-soft{
+      background: rgba(45,212,191,.16);
+      border: 1px solid rgba(45,212,191,.25);
+      color: #bff7ee;
+      font-weight: 500;
+    }
+
+    .btn-accent{
+      background: var(--accent);
+      border: none;
+      color: #06201c;
+      font-weight: 600;
+    }
+    .btn-accent:hover{ filter: brightness(0.95); }
+
+    .btn-outline-ice{
+      border: 1px solid rgba(226,232,240,.35);
+      color: #e5e7eb;
+    }
+    .btn-outline-ice:hover{
+      background: rgba(226,232,240,.12);
+      color: #fff;
+    }
+
+    .form-control, .form-select{
+      background: rgba(2,6,23,.35);
+      border: 1px solid rgba(148,163,184,.25);
+      color: #e5e7eb;
+      border-radius: 14px;
+    }
+    .form-control:focus, .form-select:focus{
+      border-color: rgba(45,212,191,.6);
+      box-shadow: 0 0 0 .25rem rgba(45,212,191,.15);
+      background: rgba(2,6,23,.35);
+      color: #fff;
+    }
+
+    .form-text{ color: rgba(226,232,240,.75); }
+
+    .accordion-button{
+      background: rgba(2,6,23,.25);
+      color: #e5e7eb;
+      border-radius: 14px !important;
+    }
+    .accordion-item{
+      background: transparent;
+      border: none;
+      margin-bottom: 10px;
+    }
+    .accordion-body{
+      background: rgba(2,6,23,.22);
+      border: 1px solid rgba(148,163,184,.18);
+      border-radius: 14px;
+      color: rgba(226,232,240,.92);
+    }
+
+    footer{
+      border-top: 1px solid rgba(148,163,184,.18);
+      color: rgba(226,232,240,.75);
+    }
+
+    .text-muted-2{ color: rgba(226,232,240,.75) !important; }
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  </style>
+
+  {% block head %}{% endblock %}
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="{{ url_for('main.index') }}">
+        <span class="brand-dot"></span> NewsVerify AI
+      </a>
+
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link {% if request.path=='/' %}active{% endif %}" href="{{ url_for('main.index') }}">
+              <i class="bi bi-house-door me-1"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path.startswith('/predict') %}active{% endif %}" href="{{ url_for('main.predict') }}">
+              <i class="bi bi-search me-1"></i> Predict
+            </a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-grid-1x2 me-1"></i> More
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="{{ url_for('main.index') }}#how">How it works</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('main.index') }}#steps">Implementation steps</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('main.index') }}#labels">Classes / Labels</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="{{ url_for('main.index') }}#limits">Limitations</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-accent px-3" href="{{ url_for('main.predict') }}">
+              <i class="bi bi-lightning-charge me-1"></i> Try Now
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <div class="container">
+      <!-- FLASH MESSAGES -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="row">
+            <div class="col-lg-10 mx-auto">
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm" role="alert">
+                  <i class="bi bi-info-circle me-1"></i> {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="py-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+        <div class="text-muted-2">
+          <i class="bi bi-shield-check me-1"></i>
+          NewsVerify AI • TF-IDF + SVM • Real/Fake Classification
+        </div>
+        <div class="text-muted-2 small">
+          Built with <span class="badge badge-soft">Flask</span>
+          <span class="badge badge-soft">Bootstrap 5</span>
+          <span class="badge badge-soft">NLP</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Optional helper: character counter for textarea (used in prediction.html)
+    function bindCharCounter(textareaId, counterId, maxLen){
+      const ta = document.getElementById(textareaId);
+      const counter = document.getElementById(counterId);
+      if(!ta || !counter) return;
+
+      function update(){
+        const len = (ta.value || "").length;
+        counter.textContent = len + (maxLen ? ("/" + maxLen) : "");
+      }
+      ta.addEventListener("input", update);
+      update();
+    }
+  </script>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

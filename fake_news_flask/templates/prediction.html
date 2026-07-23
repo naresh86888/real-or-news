@@ -1,0 +1,184 @@
+<!-- app/templates/prediction.html -->
+{% extends "base.html" %}
+{% block title %}Predict • Real vs Fake News Detection{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <!-- LEFT: FORM -->
+  <div class="col-lg-8">
+    <div class="glass rounded-4 p-4 p-md-5">
+      <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+        <div>
+          <h2 class="fw-bold mb-1">News Text Analyzer</h2>
+          <p class="text-muted-2 mb-0">
+            Paste any news content and click <span class="fw-semibold text-white">Predict</span> to check if it is
+            <span class="badge text-bg-success">REAL</span> or <span class="badge text-bg-danger">FAKE</span>.
+          </p>
+        </div>
+        <span class="badge badge-soft">
+          <i class="bi bi-lightning-charge me-1"></i> Real-time Prediction
+        </span>
+      </div>
+
+      <hr class="border-light border-opacity-25 my-4">
+
+      <form method="POST" action="{{ url_for('main.predict') }}">
+        <div class="mb-3">
+          <label for="sampleSelect" class="form-label fw-semibold">
+            <i class="bi bi-ui-checks me-1"></i> Quick Example (optional)
+          </label>
+          <select class="form-select" id="sampleSelect">
+            <option value="" selected>Select an example to auto-fill...</option>
+            <option value="sample1">Example 1 (politics-style paragraph)</option>
+            <option value="sample2">Example 2 (health rumor style)</option>
+            <option value="sample3">Example 3 (tech announcement style)</option>
+          </select>
+          <div class="form-text">This does not submit automatically — it only fills the textbox.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="news_text" class="form-label fw-semibold">
+            <i class="bi bi-file-text me-1"></i> Enter News Text <span class="text-danger">*</span>
+          </label>
+
+          <textarea
+            class="form-control"
+            id="news_text"
+            name="news_text"
+            rows="10"
+            placeholder="Paste or type the news content here..."
+            required
+          ></textarea>
+
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <div class="form-text">
+              Minimum recommended: <span class="badge badge-soft">30+ characters</span>
+            </div>
+            <div class="small text-muted-2">
+              <i class="bi bi-pencil-square me-1"></i>
+              <span id="charCount">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row gap-2 mt-3">
+          <button type="submit" class="btn btn-accent btn-lg px-4">
+            <i class="bi bi-search me-1"></i> Predict
+          </button>
+          <button type="button" id="clearBtn" class="btn btn-outline-ice btn-lg px-4">
+            <i class="bi bi-eraser me-1"></i> Clear
+          </button>
+          <a href="{{ url_for('main.index') }}" class="btn btn-outline-ice btn-lg px-4">
+            <i class="bi bi-arrow-left me-1"></i> Back Home
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- RIGHT: TIPS / ACCORDION -->
+  <div class="col-lg-4">
+    <div class="soft-card p-4 h-100">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <i class="bi bi-shield-check"></i>
+        <h5 class="fw-semibold mb-0">Prediction Tips</h5>
+      </div>
+      <p class="text-muted-2 small mb-3">
+        The model works best with complete paragraphs rather than single sentences.
+      </p>
+
+      <div class="row g-3">
+        <div class="col-12">
+          <div class="soft-card p-3">
+            <div class="fw-semibold mb-1"><i class="bi bi-check2-circle me-1"></i> Use meaningful text</div>
+            <div class="small text-muted-2">Add headline + body content for better classification.</div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="soft-card p-3">
+            <div class="fw-semibold mb-1"><i class="bi bi-link-45deg me-1"></i> URLs are removed</div>
+            <div class="small text-muted-2">The cleaner removes links and special characters automatically.</div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="soft-card p-3">
+            <div class="fw-semibold mb-1"><i class="bi bi-exclamation-circle me-1"></i> Always cross-check</div>
+            <div class="small text-muted-2">For important news, verify with trusted sources.</div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-light border-opacity-25 my-4">
+
+      <div class="accordion" id="tipsAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#t1">
+              <i class="bi bi-diagram-3 me-2"></i> What happens when you click Predict?
+            </button>
+          </h2>
+          <div id="t1" class="accordion-collapse collapse show" data-bs-parent="#tipsAccordion">
+            <div class="accordion-body">
+              Your text is cleaned → converted to TF-IDF features → classified by the SVM model → results are displayed.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#t2">
+              <i class="bi bi-award me-2"></i> What output will you see?
+            </button>
+          </h2>
+          <div id="t2" class="accordion-collapse collapse" data-bs-parent="#tipsAccordion">
+            <div class="accordion-body">
+              You will see the final class label: <span class="badge text-bg-success">REAL</span> or
+              <span class="badge text-bg-danger">FAKE</span>, plus your input and cleaned text.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // bind counter from base.html helper
+  bindCharCounter("news_text", "charCount", null);
+
+  const samples = {
+    sample1: `There are two fundamental truths in this world: a politician desperately wants to be president,
+and a politician will never be president. Today proved it. In a staggering reversal, he returned to support
+a controversial candidate after previously refusing due to a leaked tape...`,
+
+    sample2: `A viral message claims that drinking a special mixture can cure major diseases instantly.
+Doctors warn that such claims are misleading and may cause harm. Health experts recommend verified treatments...`,
+
+    sample3: `A company announced a new product that claims to revolutionize computing overnight.
+Experts note that the claims should be evaluated carefully, and consumers should check specifications and reviews...`
+  };
+
+  const select = document.getElementById("sampleSelect");
+  const textarea = document.getElementById("news_text");
+  const clearBtn = document.getElementById("clearBtn");
+
+  select.addEventListener("change", () => {
+    const key = select.value;
+    if (samples[key]) {
+      textarea.value = samples[key];
+      textarea.dispatchEvent(new Event("input"));
+      textarea.focus();
+    }
+  });
+
+  clearBtn.addEventListener("click", () => {
+    textarea.value = "";
+    select.value = "";
+    textarea.dispatchEvent(new Event("input"));
+    textarea.focus();
+  });
+</script>
+{% endblock %}
